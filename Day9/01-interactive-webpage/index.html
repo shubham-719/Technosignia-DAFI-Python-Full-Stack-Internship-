@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 9 — Interactive Task & API Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Interactive Task Manager &amp; API Explorer</h1>
+      <p>DOM Manipulation • Event Handling • Array Filtering • Fetch API</p>
+    </header>
+
+    <!-- Stats Summary (Updated dynamically via reduce/filter) -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completedCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+    </section>
+
+    <!-- Form Submission Event -->
+    <section class="card">
+      <h2>Add New Task</h2>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskTitle" placeholder="Enter task title..." required />
+        <select id="taskCategory">
+          <option value="Frontend">Frontend</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="API">API</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="card">
+      <div class="controls-row">
+        <input type="search" id="searchInput" placeholder="Search tasks by keyword..." />
+        <div class="filter-buttons" id="filterButtons">
+          <button type="button" class="btn btn-filter active" data-filter="all">All</button>
+          <button type="button" class="btn btn-filter" data-filter="pending">Pending</button>
+          <button type="button" class="btn btn-filter" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <!-- Dynamic List Container -->
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <!-- Async / Fetch API Section -->
+    <section class="card">
+      <div class="api-header">
+        <h2>Async Fetch API Demo (Remote Users)</h2>
+        <button type="button" id="fetchUsersBtn" class="btn btn-secondary">Load Users from API</button>
+      </div>
+      <p id="apiStatus" class="status-text">Click "Load Users from API" to fetch live JSON data.</p>
+      <div id="userGrid" class="user-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

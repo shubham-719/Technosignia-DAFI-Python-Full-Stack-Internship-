@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #202938; }
+button, input, select { font: inherit; }
+a { color: inherit; }

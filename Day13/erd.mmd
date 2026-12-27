@@ -1,0 +1,25 @@
+erDiagram
+    STUDENTS ||--o{ ENROLLMENTS : has
+    COURSES ||--o{ ENROLLMENTS : includes
+
+    STUDENTS {
+        BIGINT student_id PK
+        VARCHAR full_name
+        VARCHAR email UK
+        VARCHAR phone
+        DATE date_of_birth
+        TIMESTAMP created_at
+    }
+    COURSES {
+        BIGINT course_id PK
+        VARCHAR course_name UK
+        INTEGER duration_months
+        NUMERIC fees
+    }
+    ENROLLMENTS {
+        BIGINT enrollment_id PK
+        BIGINT student_id FK
+        BIGINT course_id FK
+        DATE enrollment_date
+        VARCHAR status
+    }

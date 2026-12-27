@@ -1,0 +1,1 @@
+Static files placed in public are served from the site root.

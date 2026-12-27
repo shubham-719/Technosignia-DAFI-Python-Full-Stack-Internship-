@@ -1,0 +1,8 @@
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+.header { background: #202b3c; color: white; text-align: center; padding: 32px 16px; }
+.header h1 { margin: 0 0 8px; }
+.header p { margin: 0; color: #dbe5f3; }
+.home { width: min(850px, 92%); margin: 45px auto; flex: 1; text-align: center; }
+.home h2 { color: #087ea4; }
+.student-card { margin: 28px auto; padding: 22px; max-width: 420px; background: white; border-radius: 12px; box-shadow: 0 4px 16px #15223818; text-align: left; }
+.footer { background: #202b3c; color: white; text-align: center; padding: 20px; }

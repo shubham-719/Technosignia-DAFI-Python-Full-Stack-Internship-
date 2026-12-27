@@ -1,0 +1,11 @@
+.topbar { background: #1e293b; color: white; padding: 18px max(4%, calc((100% - 1000px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { font-size: 21px; font-weight: 800; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: #dbeafe; text-decoration: none; padding: 7px 3px; }
+nav a.active { color: white; border-bottom: 2px solid #38bdf8; }
+.content { width: min(900px, 92%); min-height: 65vh; margin: 38px auto; }
+.card { background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 18px #1e293b12; }
+.card h1 { margin-top: 0; color: #075985; }
+.card li { margin: 12px 0; }
+.card a { color: #0369a1; }
+.footer { background: #1e293b; color: white; text-align: center; padding: 18px; }

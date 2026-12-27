@@ -21,9 +21,9 @@
 | 15 | Advanced SQL | [Open folder](./Day15/) |
 | 16 | Django backend introduction | [Open folder](./Day16/) |
 | 17 | Django REST Framework | [Open folder](./Day17/) |
-| 18 | Database connectivity and student CRUD | [Assignment](./Day18/TASK.md) |
-| 19 | API testing and documentation | [Assignment](./Day19/TASK.md) |
-| 20 | Student management mini project | [Assignment](./Day20/TASK.md) |
+| 18 | Database connectivity and student CRUD | [Code and instructions](./Day18/) |
+| 19 | API testing and documentation | [Code and instructions](./Day19/) |
+| 20 | Student management mini project | [Code and instructions](./Day20/) |
 | 21 | Inventory project setup and health check | [View code](./Inventory_Management_System/Inventory_Management_System/inventory/views.py) |
 | 22 | PostgreSQL configuration | [View code](./Inventory_Management_System/Inventory_Management_System/config/settings.py) |
 | 23 | Inventory models and relationships | [View code](./Inventory_Management_System/Inventory_Management_System/inventory/models.py) |

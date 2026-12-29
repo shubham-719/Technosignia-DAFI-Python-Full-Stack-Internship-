@@ -1,4 +1,4 @@
-from rest_framework import viewsets, filters
+from rest_framework import viewsets, filters, mixins
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
@@ -13,12 +13,15 @@ def health_check(request):
         "status": "success",
         "message": "Inventory Management API is running",
         "project": "Inventory Management System",
-        "day": 26
+        "day": 27
     })
 
 
-# Product GET APIs
-class ProductViewSet(viewsets.ReadOnlyModelViewSet):
+# Product GET and POST APIs
+class ProductViewSet(
+    mixins.CreateModelMixin,
+    viewsets.ReadOnlyModelViewSet
+):
 
     queryset = Product.objects.all().order_by('id')
 

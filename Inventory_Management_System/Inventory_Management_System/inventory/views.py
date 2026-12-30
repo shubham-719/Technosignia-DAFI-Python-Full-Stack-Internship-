@@ -13,13 +13,14 @@ def health_check(request):
         "status": "success",
         "message": "Inventory Management API is running",
         "project": "Inventory Management System",
-        "day": 27
+        "day": 28
     })
 
 
-# Product GET and POST APIs
+# Product GET, POST, PUT and PATCH APIs
 class ProductViewSet(
     mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
     viewsets.ReadOnlyModelViewSet
 ):
 

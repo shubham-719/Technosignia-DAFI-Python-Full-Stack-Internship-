@@ -43,6 +43,15 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = '__all__'
 
+    # Day 28 - Quantity required only during creation
+    def get_fields(self):
+        fields = super().get_fields()
+
+        if self.instance is not None:
+            fields["quantity"].required = False
+
+        return fields
+
     # Calculate Available Stock
     def get_available_stock(self, obj):
         return get_available_stock(obj)
@@ -66,7 +75,7 @@ class ProductSerializer(serializers.ModelSerializer):
             sku__iexact=value
         )
 
-        if self.instance:
+        if self.instance is not None:
             products = products.exclude(
                 pk=self.instance.pk
             )
@@ -98,6 +107,23 @@ class ProductSerializer(serializers.ModelSerializer):
 
         return value
 
+    # Day 28 - Prevent direct stock updates
+    def validate(self, attrs):
+
+        if self.instance is not None:
+
+            if "quantity" in attrs:
+                raise serializers.ValidationError({
+                    "quantity": "Use stock movements to update stock."
+                })
+
+            if "available_stock" in self.initial_data:
+                raise serializers.ValidationError({
+                    "available_stock": "This field is read-only."
+                })
+
+        return attrs
+
     # Create Product With Initial Stock
     @transaction.atomic
     def create(self, validated_data):
@@ -115,6 +141,12 @@ class ProductSerializer(serializers.ModelSerializer):
         )
 
         return product
+
+    # Day 28 - Update Product Details
+    @transaction.atomic
+    def update(self, instance, validated_data):
+
+        return super().update(instance, validated_data)
 
 
 # 4. Stock Movement Serializer

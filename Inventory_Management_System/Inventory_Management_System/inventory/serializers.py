@@ -39,11 +39,18 @@ class ProductSerializer(serializers.ModelSerializer):
         allow_blank=False
     )
 
+    # Day 29 - Read Only Fields
     class Meta:
         model = Product
         fields = '__all__'
+        read_only_fields = [
+            'id',
+            'is_active',
+            'created_at',
+            'updated_at'
+        ]
 
-    # Day 28 - Quantity required only during creation
+    # Quantity required only during creation
     def get_fields(self):
         fields = super().get_fields()
 
@@ -107,7 +114,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
         return value
 
-    # Day 28 - Prevent direct stock updates
+    # Prevent Direct Stock Updates
     def validate(self, attrs):
 
         if self.instance is not None:
@@ -142,7 +149,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
         return product
 
-    # Day 28 - Update Product Details
+    # Update Product Details
     @transaction.atomic
     def update(self, instance, validated_data):
 
@@ -156,6 +163,7 @@ class StockMovementSerializer(serializers.ModelSerializer):
         model = StockMovement
         fields = '__all__'
 
+    # Quantity Validation
     def validate_quantity(self, value):
 
         if value <= 0:
@@ -165,6 +173,7 @@ class StockMovementSerializer(serializers.ModelSerializer):
 
         return value
 
+    # Stock Movement Type Validation
     def validate_kind(self, value):
 
         if value not in ["STOCK_IN", "STOCK_OUT"]:
@@ -174,5 +183,6 @@ class StockMovementSerializer(serializers.ModelSerializer):
 
         return value
 
+    # Create Stock Movement
     def create(self, validated_data):
         return create_stock_movement(**validated_data)

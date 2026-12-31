@@ -36,6 +36,7 @@ class Product(models.Model):
     )
 
     reorder_level = models.PositiveIntegerField(default=5)
+    is_active = models.BooleanField(default=True)
 
     category = models.ForeignKey(
         Category,

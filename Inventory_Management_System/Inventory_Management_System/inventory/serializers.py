@@ -5,20 +5,107 @@ from .models import Category, Supplier, Product, StockMovement
 from .services import get_available_stock, create_stock_movement
 
 
-# 1. Category Serializer
+# 1. Category Serializer - Day 30
 class CategorySerializer(serializers.ModelSerializer):
+
+    name = serializers.CharField(
+        max_length=100,
+        required=True,
+        allow_blank=False
+    )
 
     class Meta:
         model = Category
         fields = '__all__'
+        read_only_fields = [
+            'id',
+            'created_at',
+            'updated_at'
+        ]
+
+    # Category Name Validation
+    def validate_name(self, value):
+
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Category name is required."
+            )
+
+        categories = Category.objects.filter(
+            name__iexact=value
+        )
+
+        if self.instance is not None:
+            categories = categories.exclude(
+                pk=self.instance.pk
+            )
+
+        if categories.exists():
+            raise serializers.ValidationError(
+                "Category already exists."
+            )
+
+        return value
 
 
-# 2. Supplier Serializer
+# 2. Supplier Serializer - Day 30
 class SupplierSerializer(serializers.ModelSerializer):
+
+    name = serializers.CharField(
+        max_length=120,
+        required=True,
+        allow_blank=False
+    )
+
+    email = serializers.EmailField(
+        max_length=254,
+        required=True,
+        allow_blank=False
+    )
 
     class Meta:
         model = Supplier
         fields = '__all__'
+        read_only_fields = [
+            'id',
+            'created_at',
+            'updated_at'
+        ]
+
+    # Supplier Name Validation
+    def validate_name(self, value):
+
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Supplier name is required."
+            )
+
+        return value
+
+    # Supplier Email Validation
+    def validate_email(self, value):
+
+        value = value.strip().lower()
+
+        suppliers = Supplier.objects.filter(
+            email__iexact=value
+        )
+
+        if self.instance is not None:
+            suppliers = suppliers.exclude(
+                pk=self.instance.pk
+            )
+
+        if suppliers.exists():
+            raise serializers.ValidationError(
+                "Supplier email already exists."
+            )
+
+        return value
 
 
 # 3. Product Serializer
@@ -39,7 +126,6 @@ class ProductSerializer(serializers.ModelSerializer):
         allow_blank=False
     )
 
-    # Day 29 - Read Only Fields
     class Meta:
         model = Product
         fields = '__all__'
@@ -52,6 +138,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
     # Quantity required only during creation
     def get_fields(self):
+
         fields = super().get_fields()
 
         if self.instance is not None:
@@ -185,4 +272,5 @@ class StockMovementSerializer(serializers.ModelSerializer):
 
     # Create Stock Movement
     def create(self, validated_data):
+
         return create_stock_movement(**validated_data)
